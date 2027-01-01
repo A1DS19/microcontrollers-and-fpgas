@@ -1,0 +1,29 @@
+# CubeIDE L476RG lessons have no compilation database. Keep the editor's target
+# local to this course. CubeIDE still owns the actual build and its include paths.
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+    - -mcpu=cortex-m4
+    - -mthumb
+    - -mfpu=fpv4-sp-d16
+    - -mfloat-abi=hard
+    - -DSTM32L4
+    - -DSTM32
+    - -DNUCLEO_L476RG
+    - -DSTM32L476RGTx
+    - -DSTM32L476xx
+    - -I../Inc
+    - -I/home/dev/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Device/ST/STM32L4xx/Include
+    - -I/home/dev/STM32Cube/Repository/STM32Cube_FW_L4_V1.18.2/Drivers/CMSIS/Include
+    - -isystem
+    - /opt/st/stm32cubeclt_1.22.0/GNU-tools-for-STM32/arm-none-eabi/include/newlib-nano
+    - -cxx-isystem
+    - /opt/st/stm32cubeclt_1.22.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1
+    - -cxx-isystem
+    - /opt/st/stm32cubeclt_1.22.0/GNU-tools-for-STM32/arm-none-eabi/include/c++/14.3.1/arm-none-eabi/thumb/v7e-m+fp/hard
+    - --sysroot=/opt/st/stm32cubeclt_1.22.0/GNU-tools-for-STM32/arm-none-eabi
+---
+If:
+  PathMatch: .*\.c
+CompileFlags:
+  Add: [-std=gnu11]

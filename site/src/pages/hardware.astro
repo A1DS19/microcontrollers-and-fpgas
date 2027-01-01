@@ -1,0 +1,27 @@
+---
+import Layout from '@/components/Layout.astro'
+import { resources } from '@/lib/library'
+const gear = [
+  ['On the bench', 'NUCLEO-L476RG', 'Start with the working GPIO blink. Confirm the clock, pin mapping and register reset values on this board before porting a lesson.', 'arm'],
+  ['On the bench', 'Kingst LA2016', 'Capture a UART frame and compare its bit period with the firmware setting. Later, use a separate trace to check the SPI transaction.', 'timers'],
+  ['No board needed', 'FPGA simulation', 'Use Icarus Verilog or Verilator with cocotb. Inspect the failing waveform in GTKWave before spending money on an FPGA kit.', 'logic'],
+  ['Planned', 'NUCLEO-F411RE', 'Use this later to match the instructor’s STM32F411 examples. Compare the same GPIO and timer settings on both boards and record the porting changes.', 'hal'],
+  ['Choose after simulation', 'FPGA development board', 'Check tool and OS support, available pins, clock sources, I/O voltage compatibility and timing constraints against the simulated design.', 'fpga101'],
+  ['Before fabrication', 'PCB and test equipment', 'Borrow or source a meter and a current-limited supply for bring-up. Plan connector access and test points before ordering boards. Add a scope when you need analog measurements.', 'layout'],
+] as const
+---
+<Layout title="Hardware">
+  <div class="intro">
+    <h1>Hardware</h1>
+    <p>Start the course sequence with the equipment you already have.</p>
+  </div>
+  <div class="panel">
+    {gear.map(([stage, name, body, slug])=>(
+      <section class="gear">
+        <div><span class="access">{stage}</span><h3>{name}</h3></div>
+        <p>{body}</p>
+        <a class="related" href={'/#course-'+slug}>{resources[slug][0]}</a>
+      </section>
+    ))}
+  </div>
+</Layout>

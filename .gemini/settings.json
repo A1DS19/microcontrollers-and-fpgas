@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$GEMINI_PROJECT_DIR/scripts/open_roadmap.py\" --hook",
+            "timeout": 25000,
+            "name": "benchbook-roadmap"
+          }
+        ]
+      }
+    ]
+  }
+}

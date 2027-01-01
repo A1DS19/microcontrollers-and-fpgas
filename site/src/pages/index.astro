@@ -1,0 +1,8 @@
+---
+import Layout from '@/components/Layout.astro'
+import Board from '@/components/Board.astro'
+import Roadmap from '@/components/Roadmap'
+---
+<Layout title="Course roadmap">
+  <Roadmap client:load><Board /></Roadmap>
+</Layout>

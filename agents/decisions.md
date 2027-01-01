@@ -161,3 +161,28 @@ Sub-decisions (book placement proposed by Claude when the user listed the books;
   PC-side tools only.
 - **Gbati's *Bare-Metal Embedded C Programming* is the driver courses' companion,** by the same
   instructor, so it sits with the STM32 courses rather than in `c-c++/`.
+
+## 2026-12-31 — Project-based learning in Benchbook
+
+The owner wants to learn by building projects and using relevant courses and books along
+the way. Product ideas can come later. This supersedes the job portfolio goal and fixed
+course sequence above. Firmware and FPGA practice can run in parallel.
+
+The Astro website owns the roadmap, guides and library. Update
+[the shared data](../site/src/lib/guide.ts) there. Progress is private to the browser.
+Preserve the existing CubeIDE exercises and keep hardware builds independent of the site.
+
+## 2027-01-01 — One course at a time
+
+The owner replaced the project roadmap and skill map with an ordered course sequence.
+Each entry names a skill, the lessons to prioritize and a check for moving on.
+AGENTS.md holds the common instructions. Claude Code and Gemini CLI import them.
+The local Tools page uses the current assembly lessons. Keep the missing-section
+example separate from the real source.
+
+## 2027-01-01 — Keep reading with its course
+
+Course entries now contain the relevant book links, reading guidance and optional
+resources. Search by author or title to reach a pairing directly. The former library
+pages only redirect old bookmarks. The assembly sections viewer was removed at the
+owner’s request. The original STM32 lessons stay intact.

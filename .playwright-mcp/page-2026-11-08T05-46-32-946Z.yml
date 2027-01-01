@@ -1,0 +1,710 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - heading "Decimal, binary and hex" [level=1] [ref=e4]
+    - paragraph [ref=e5]:
+      - text: Type in any box or flip a bit, and the other two follow. Values are unsigned and stop at 32 bits, the size of a Cortex-M4 register. Further down, the same number goes through AND, OR, XOR and the shifts, and the last part shows how a
+      - code [ref=e6]: .s
+      - text: file splits into sections, with a template to start from.
+  - region "Example values" [ref=e7]:
+    - paragraph [ref=e8]: Try a value. The addresses are from the STM32F411 memory map.
+    - generic [ref=e9]:
+      - button "A small number 0x2D" [ref=e10] [cursor=pointer]:
+        - generic [ref=e11]: A small number
+        - generic [ref=e12]: "0x2D"
+      - button "Largest 8-bit value 0xFF" [ref=e13] [cursor=pointer]:
+        - generic [ref=e14]: Largest 8-bit value
+        - generic [ref=e15]: "0xFF"
+      - button "Pin 5 mask, the LD2 LED 0x20" [ref=e16] [cursor=pointer]:
+        - generic [ref=e17]: Pin 5 mask, the LD2 LED
+        - generic [ref=e18]: "0x20"
+      - button "Flash start 0x08000000" [ref=e19] [cursor=pointer]:
+        - generic [ref=e20]: Flash start
+        - generic [ref=e21]: "0x08000000"
+      - button "SRAM start 0x20000000" [ref=e22] [cursor=pointer]:
+        - generic [ref=e23]: SRAM start
+        - generic [ref=e24]: "0x20000000"
+      - button "GPIOA base 0x40020000" [ref=e25] [cursor=pointer]:
+        - generic [ref=e26]: GPIOA base
+        - generic [ref=e27]: "0x40020000"
+      - button "RCC base 0x40023800" [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]: RCC base
+        - generic [ref=e30]: "0x40023800"
+      - button "Largest 32-bit value 0xFFFFFFFF" [ref=e31] [cursor=pointer]:
+        - generic [ref=e32]: Largest 32-bit value
+        - generic [ref=e33]: "0xFFFFFFFF"
+  - region "Converter" [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: Decimal base 10
+        - textbox "Decimal base 10" [ref=e39]: "45"
+        - paragraph [ref=e40]
+      - generic [ref=e41]:
+        - generic [ref=e42]: Binary base 2
+        - generic [ref=e43]:
+          - generic [ref=e44]: 0b
+          - textbox "Binary base 2" [ref=e45]: 0010 1101
+        - paragraph [ref=e46]
+      - generic [ref=e47]:
+        - generic [ref=e48]: Hex base 16
+        - generic [ref=e49]:
+          - generic [ref=e50]: 0x
+          - textbox "Hex base 16" [ref=e51]: 2D
+        - paragraph [ref=e52]
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - heading "The same number as a register" [level=2] [ref=e55]
+        - group "Register size" [ref=e56]:
+          - button "8 bits" [pressed] [ref=e57] [cursor=pointer]
+          - button "16 bits" [ref=e58] [cursor=pointer]
+          - button "32 bits" [ref=e59] [cursor=pointer]
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e63]: "7"
+          - generic [ref=e64]: "6"
+          - generic [ref=e65]: "5"
+          - generic [ref=e66]: "4"
+          - button "Bit 7, worth 128, off" [ref=e67] [cursor=pointer]: "0"
+          - button "Bit 6, worth 64, off" [ref=e68] [cursor=pointer]: "0"
+          - button "Bit 5, worth 32, on" [pressed] [ref=e69] [cursor=pointer]: "1"
+          - button "Bit 4, worth 16, off" [ref=e70] [cursor=pointer]: "0"
+          - generic [ref=e71]: "128"
+          - generic [ref=e72]: "64"
+          - generic [ref=e73]: "32"
+          - generic [ref=e74]: "16"
+          - generic [ref=e75]: "2"
+        - generic [ref=e76]:
+          - generic [ref=e77]: "3"
+          - generic [ref=e78]: "2"
+          - generic [ref=e79]: "1"
+          - generic [ref=e80]: "0"
+          - button "Bit 3, worth 8, on" [pressed] [ref=e81] [cursor=pointer]: "1"
+          - button "Bit 2, worth 4, on" [pressed] [ref=e82] [cursor=pointer]: "1"
+          - button "Bit 1, worth 2, off" [ref=e83] [cursor=pointer]: "0"
+          - button "Bit 0, worth 1, on" [pressed] [ref=e84] [cursor=pointer]: "1"
+          - generic [ref=e85]: "8"
+          - generic [ref=e86]: "4"
+          - generic [ref=e87]: "2"
+          - generic [ref=e88]: "1"
+          - generic [ref=e89]: D
+      - paragraph [ref=e90]: Select any bit to flip it. Each bit is worth double the one to its right.
+  - generic [ref=e91]:
+    - generic [ref=e92]:
+      - heading "How to convert it by hand" [level=2] [ref=e93]
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]: From decimal
+          - button "to binary" [pressed] [ref=e97] [cursor=pointer]
+          - button "to hex" [ref=e98] [cursor=pointer]
+        - generic [ref=e99]:
+          - generic [ref=e100]: From binary
+          - button "to decimal" [ref=e101] [cursor=pointer]
+          - button "to hex" [ref=e102] [cursor=pointer]
+        - generic [ref=e103]:
+          - generic [ref=e104]: From hex
+          - button "to decimal" [ref=e105] [cursor=pointer]
+          - button "to binary" [ref=e106] [cursor=pointer]
+      - paragraph [ref=e107]: Divide by 2 until you reach 0. The remainders are the bits.
+      - list [ref=e108]:
+        - listitem [ref=e109]:
+          - button "1 45 ÷ 2 = 22 remainder 1 bit 0" [ref=e110] [cursor=pointer]:
+            - generic [ref=e111]: "1"
+            - generic [ref=e112]: 45 ÷ 2 = 22
+            - generic [ref=e113]: remainder 1
+            - generic [ref=e114]: bit 0
+        - listitem [ref=e115]:
+          - button "2 22 ÷ 2 = 11 remainder 0 bit 1" [ref=e116] [cursor=pointer]:
+            - generic [ref=e117]: "2"
+            - generic [ref=e118]: 22 ÷ 2 = 11
+            - generic [ref=e119]: remainder 0
+            - generic [ref=e120]: bit 1
+        - listitem [ref=e121]:
+          - button "3 11 ÷ 2 = 5 remainder 1 bit 2" [ref=e122] [cursor=pointer]:
+            - generic [ref=e123]: "3"
+            - generic [ref=e124]: 11 ÷ 2 = 5
+            - generic [ref=e125]: remainder 1
+            - generic [ref=e126]: bit 2
+        - listitem [ref=e127]:
+          - button "4 5 ÷ 2 = 2 remainder 1 bit 3" [ref=e128] [cursor=pointer]:
+            - generic [ref=e129]: "4"
+            - generic [ref=e130]: 5 ÷ 2 = 2
+            - generic [ref=e131]: remainder 1
+            - generic [ref=e132]: bit 3
+        - listitem [ref=e133]:
+          - button "5 2 ÷ 2 = 1 remainder 0 bit 4" [ref=e134] [cursor=pointer]:
+            - generic [ref=e135]: "5"
+            - generic [ref=e136]: 2 ÷ 2 = 1
+            - generic [ref=e137]: remainder 0
+            - generic [ref=e138]: bit 4
+        - listitem [ref=e139]:
+          - button "6 1 ÷ 2 = 0 remainder 1 bit 5" [ref=e140] [cursor=pointer]:
+            - generic [ref=e141]: "6"
+            - generic [ref=e142]: 1 ÷ 2 = 0
+            - generic [ref=e143]: remainder 1
+            - generic [ref=e144]: bit 5
+      - generic [ref=e145]:
+        - button "Previous step" [disabled] [ref=e146]
+        - button "Next step" [ref=e147] [cursor=pointer]
+        - generic [ref=e148]: Step 1 of 6
+      - paragraph [ref=e149]: "Read the remainders from the last row up: 45 is 0b0010 1101."
+      - paragraph [ref=e150]: For big numbers, go to hex first, then write each hex digit as 4 bits. It takes far fewer steps.
+    - complementary [ref=e151]:
+      - generic [ref=e152]:
+        - heading "The 16 hex digits" [level=2] [ref=e153]
+        - paragraph [ref=e154]: Learn this table and hex to binary becomes a lookup. Digits in your number are marked.
+        - generic [ref=e155]:
+          - generic [ref=e156]:
+            - generic [ref=e157]: Dec
+            - generic [ref=e158]: Binary
+            - generic [ref=e159]: Hex
+          - button "Load 0" [ref=e160] [cursor=pointer]:
+            - generic [ref=e161]: "0"
+            - generic [ref=e162]: "0000"
+            - generic [ref=e163]: "0"
+          - button "Load 1" [ref=e164] [cursor=pointer]:
+            - generic [ref=e165]: "1"
+            - generic [ref=e166]: "0001"
+            - generic [ref=e167]: "1"
+          - button "Load 2" [ref=e168] [cursor=pointer]:
+            - generic [ref=e169]: "2"
+            - generic [ref=e170]: "0010"
+            - generic [ref=e171]: "2"
+          - button "Load 3" [ref=e172] [cursor=pointer]:
+            - generic [ref=e173]: "3"
+            - generic [ref=e174]: "0011"
+            - generic [ref=e175]: "3"
+          - button "Load 4" [ref=e176] [cursor=pointer]:
+            - generic [ref=e177]: "4"
+            - generic [ref=e178]: "0100"
+            - generic [ref=e179]: "4"
+          - button "Load 5" [ref=e180] [cursor=pointer]:
+            - generic [ref=e181]: "5"
+            - generic [ref=e182]: "0101"
+            - generic [ref=e183]: "5"
+          - button "Load 6" [ref=e184] [cursor=pointer]:
+            - generic [ref=e185]: "6"
+            - generic [ref=e186]: "0110"
+            - generic [ref=e187]: "6"
+          - button "Load 7" [ref=e188] [cursor=pointer]:
+            - generic [ref=e189]: "7"
+            - generic [ref=e190]: "0111"
+            - generic [ref=e191]: "7"
+          - generic [ref=e192]:
+            - generic [ref=e193]: Dec
+            - generic [ref=e194]: Binary
+            - generic [ref=e195]: Hex
+          - button "Load 8" [ref=e196] [cursor=pointer]:
+            - generic [ref=e197]: "8"
+            - generic [ref=e198]: "1000"
+            - generic [ref=e199]: "8"
+          - button "Load 9" [ref=e200] [cursor=pointer]:
+            - generic [ref=e201]: "9"
+            - generic [ref=e202]: "1001"
+            - generic [ref=e203]: "9"
+          - button "Load 10" [ref=e204] [cursor=pointer]:
+            - generic [ref=e205]: "10"
+            - generic [ref=e206]: "1010"
+            - generic [ref=e207]: A
+          - button "Load 11" [ref=e208] [cursor=pointer]:
+            - generic [ref=e209]: "11"
+            - generic [ref=e210]: "1011"
+            - generic [ref=e211]: B
+          - button "Load 12" [ref=e212] [cursor=pointer]:
+            - generic [ref=e213]: "12"
+            - generic [ref=e214]: "1100"
+            - generic [ref=e215]: C
+          - button "Load 13" [ref=e216] [cursor=pointer]:
+            - generic [ref=e217]: "13"
+            - generic [ref=e218]: "1101"
+            - generic [ref=e219]: D
+          - button "Load 14" [ref=e220] [cursor=pointer]:
+            - generic [ref=e221]: "14"
+            - generic [ref=e222]: "1110"
+            - generic [ref=e223]: E
+          - button "Load 15" [ref=e224] [cursor=pointer]:
+            - generic [ref=e225]: "15"
+            - generic [ref=e226]: "1111"
+            - generic [ref=e227]: F
+      - generic [ref=e228]:
+        - heading "In GNU assembly" [level=2] [ref=e229]
+        - code [ref=e231]: ldr r0, =45 @ decimal ldr r0, =0b00101101 @ binary ldr r0, =0x2D @ hex
+        - paragraph [ref=e232]: All three lines load the same value into r0.
+  - region [ref=e233]:
+    - generic [ref=e234]:
+      - heading "Bitwise operations" [level=2] [ref=e235]
+      - paragraph [ref=e236]: A is the number in the converter above. A bitwise operation works on each column of bits on its own, so line the bits up and read down one column at a time.
+    - generic [ref=e237]:
+      - generic [ref=e238]:
+        - group "Operation" [ref=e239]:
+          - button "AND &" [pressed] [ref=e240] [cursor=pointer]:
+            - generic [ref=e241]: AND
+            - generic [ref=e242]: "&"
+          - button "OR |" [ref=e243] [cursor=pointer]:
+            - generic [ref=e244]: OR
+            - generic [ref=e245]: "|"
+          - button "XOR ^" [ref=e246] [cursor=pointer]:
+            - generic [ref=e247]: XOR
+            - generic [ref=e248]: ^
+          - button "BIC & ~" [ref=e249] [cursor=pointer]:
+            - generic [ref=e250]: BIC
+            - generic [ref=e251]: "& ~"
+          - button "NOT ~" [ref=e252] [cursor=pointer]:
+            - generic [ref=e253]: NOT
+            - generic [ref=e254]: "~"
+          - button "LSL <<" [ref=e255] [cursor=pointer]:
+            - generic [ref=e256]: LSL
+            - generic [ref=e257]: <<
+          - button "LSR >>" [ref=e258] [cursor=pointer]:
+            - generic [ref=e259]: LSR
+            - generic [ref=e260]: ">>"
+        - generic [ref=e261]:
+          - generic [ref=e262]: B, the mask
+          - generic [ref=e263]:
+            - generic [ref=e264]: 0x
+            - textbox "B, the mask" [ref=e265]: 0F
+          - paragraph [ref=e266]
+      - generic [ref=e267]:
+        - paragraph [ref=e268]: AND gives 1 only where A and B are both 1. With a mask, it keeps the bits where B is 1 and clears the rest.
+        - group "The bits of each operand and the result" [ref=e269]:
+          - generic [ref=e270]:
+            - generic [ref=e271]: bit
+            - generic [ref=e273]:
+              - generic [ref=e274]:
+                - generic [ref=e275]: "7"
+                - generic [ref=e276]: "6"
+                - generic [ref=e277]: "5"
+                - generic [ref=e278]: "4"
+              - generic [ref=e279]:
+                - generic [ref=e280]: "3"
+                - generic [ref=e281]: "2"
+                - generic [ref=e282]: "1"
+                - generic [ref=e283]: "0"
+          - generic [ref=e284]:
+            - generic [ref=e285]: A
+            - generic [ref=e287]:
+              - generic [ref=e288]:
+                - button "A bit 7, off" [ref=e289] [cursor=pointer]: "0"
+                - button "A bit 6, off" [ref=e290] [cursor=pointer]: "0"
+                - button "A bit 5, on" [pressed] [ref=e291] [cursor=pointer]: "1"
+                - button "A bit 4, off" [ref=e292] [cursor=pointer]: "0"
+              - generic [ref=e293]:
+                - button "A bit 3, on" [pressed] [ref=e294] [cursor=pointer]: "1"
+                - button "A bit 2, on" [pressed] [ref=e295] [cursor=pointer]: "1"
+                - button "A bit 1, off" [ref=e296] [cursor=pointer]: "0"
+                - button "A bit 0, on" [pressed] [ref=e297] [cursor=pointer]: "1"
+          - generic [ref=e298]:
+            - generic [ref=e299]: B
+            - generic [ref=e301]:
+              - generic [ref=e302]:
+                - button "B bit 7, off" [ref=e303] [cursor=pointer]: "0"
+                - button "B bit 6, off" [ref=e304] [cursor=pointer]: "0"
+                - button "B bit 5, off" [ref=e305] [cursor=pointer]: "0"
+                - button "B bit 4, off" [ref=e306] [cursor=pointer]: "0"
+              - generic [ref=e307]:
+                - button "B bit 3, on" [pressed] [ref=e308] [cursor=pointer]: "1"
+                - button "B bit 2, on" [pressed] [ref=e309] [cursor=pointer]: "1"
+                - button "B bit 1, on" [pressed] [ref=e310] [cursor=pointer]: "1"
+                - button "B bit 0, on" [pressed] [ref=e311] [cursor=pointer]: "1"
+          - generic [ref=e312]:
+            - generic [ref=e313]: A & B
+            - generic [ref=e315]:
+              - generic [ref=e316]:
+                - generic [ref=e317]: "0"
+                - generic [ref=e318]: "0"
+                - generic [ref=e319]: "0"
+                - generic [ref=e320]: "0"
+              - generic [ref=e321]:
+                - generic [ref=e322]: "1"
+                - generic [ref=e323]: "1"
+                - generic [ref=e324]: "0"
+                - generic [ref=e325]: "1"
+          - generic [ref=e326]: changed
+          - generic [ref=e340]:
+            - generic [ref=e341]: hex
+            - generic [ref=e343]:
+              - generic [ref=e344]: "0"
+              - generic [ref=e346]: D
+        - paragraph [ref=e348]: Point at a column to see how its bit is worked out. Select an A or B bit to flip it.
+        - generic [ref=e349]:
+          - paragraph [ref=e350]:
+            - generic [ref=e351]: 0x2D & 0x0F = 0x0D
+            - text: ", which is 13 in decimal."
+          - button "Use the result as A" [ref=e352] [cursor=pointer]
+    - generic [ref=e353]:
+      - generic [ref=e354]:
+        - generic [ref=e355]:
+          - heading "In C" [level=2] [ref=e356]
+          - code [ref=e358]: uint32_t a = 0x2D; // A uint32_t b = 0x0F; // B, the mask uint32_t r = a & b; // r = 0x0D
+          - paragraph [ref=e359]:
+            - text: Keep register values in unsigned types such as
+            - code [ref=e360]: uint32_t
+            - text: from
+            - code [ref=e361]: stdint.h
+            - text: . Shifting a 1 into bit 31 of a signed
+            - code [ref=e362]: int
+            - text: is undefined behavior, which is why driver code writes
+            - code [ref=e363]: 1U << n
+            - text: rather than
+            - code [ref=e364]: 1 << n
+            - text: .
+        - generic [ref=e365]:
+          - heading "In GNU assembly" [level=2] [ref=e366]
+          - code [ref=e368]: ldr r0, =0x2D @ A ldr r1, =0x0F @ B, the mask and r0, r0, r1 @ r0 = 0x0D
+          - paragraph [ref=e369]: The result lands in r0, the same register a C function returns its value in.
+      - complementary [ref=e370]:
+        - generic [ref=e371]:
+          - heading "Register idioms" [level=2] [ref=e372]
+          - paragraph [ref=e373]: Driver code changes single bits with these four patterns. Pick one to load its operation and mask above, with A standing in for the register's current value.
+          - generic [ref=e374]:
+            - text: Bit n
+            - spinbutton "Bit n" [ref=e375]: "5"
+          - generic [ref=e376]:
+            - button "Set bit 5 orr GPIOA->ODR |= (1U << 5);" [ref=e377] [cursor=pointer]:
+              - generic [ref=e378]: Set bit 5
+              - generic [ref=e379]: orr
+              - code [ref=e380]: GPIOA->ODR |= (1U << 5);
+            - button "Clear bit 5 bic GPIOA->ODR &= ~(1U << 5);" [ref=e381] [cursor=pointer]:
+              - generic [ref=e382]: Clear bit 5
+              - generic [ref=e383]: bic
+              - code [ref=e384]: GPIOA->ODR &= ~(1U << 5);
+            - button "Toggle bit 5 eor GPIOA->ODR ^= (1U << 5);" [ref=e385] [cursor=pointer]:
+              - generic [ref=e386]: Toggle bit 5
+              - generic [ref=e387]: eor
+              - code [ref=e388]: GPIOA->ODR ^= (1U << 5);
+            - button "Test bit 5 tst if (GPIOA->IDR & (1U << 5))" [ref=e389] [cursor=pointer]:
+              - generic [ref=e390]: Test bit 5
+              - generic [ref=e391]: tst
+              - code [ref=e392]: if (GPIOA->IDR & (1U << 5))
+          - paragraph [ref=e393]:
+            - text: With n = 5 this is LD2, the LED on PA5. In assembly a test is
+            - code [ref=e394]: tst
+            - text: ", an AND that only updates the flags. The Z flag is 1 when the bit is 0."
+        - generic [ref=e395]:
+          - heading "One bit at a time" [level=2] [ref=e396]
+          - table [ref=e397]:
+            - rowgroup [ref=e398]:
+              - row [ref=e399]:
+                - columnheader "A" [ref=e400]
+                - columnheader "B" [ref=e401]
+                - columnheader "AND" [ref=e402]
+                - columnheader "OR" [ref=e403]
+                - columnheader "XOR" [ref=e404]
+                - columnheader "BIC" [ref=e405]
+            - rowgroup [ref=e406]:
+              - row [ref=e407]:
+                - cell "0" [ref=e408]
+                - cell "0" [ref=e409]
+                - cell "0" [ref=e410]
+                - cell "0" [ref=e411]
+                - cell "0" [ref=e412]
+                - cell "0" [ref=e413]
+              - row [ref=e414]:
+                - cell "0" [ref=e415]
+                - cell "1" [ref=e416]
+                - cell "0" [ref=e417]
+                - cell "1" [ref=e418]
+                - cell "1" [ref=e419]
+                - cell "0" [ref=e420]
+              - row [ref=e421]:
+                - cell "1" [ref=e422]
+                - cell "0" [ref=e423]
+                - cell "0" [ref=e424]
+                - cell "1" [ref=e425]
+                - cell "1" [ref=e426]
+                - cell "1" [ref=e427]
+              - row [ref=e428]:
+                - cell "1" [ref=e429]
+                - cell "1" [ref=e430]
+                - cell "1" [ref=e431]
+                - cell "1" [ref=e432]
+                - cell "0" [ref=e433]
+                - cell "0" [ref=e434]
+          - paragraph [ref=e435]: Every bitwise operation is this table applied to each column. Point at a column above to see its row.
+  - region [ref=e436]:
+    - heading "Practice" [level=2] [ref=e437]
+    - generic [ref=e438]:
+      - generic [ref=e439]:
+        - text: Conversion
+        - combobox "Conversion" [ref=e440]:
+          - option "All six, mixed" [selected]
+          - option "Decimal to binary"
+          - option "Decimal to hex"
+          - option "Binary to decimal"
+          - option "Binary to hex"
+          - option "Hex to decimal"
+          - option "Hex to binary"
+      - generic [ref=e441]:
+        - text: Size
+        - combobox "Size" [ref=e442]:
+          - option "Up to 4 bits (0 to 15)"
+          - option "Up to 8 bits (0 to 255)" [selected]
+          - option "Up to 16 bits (0 to 65,535)"
+    - paragraph [ref=e443]: Convert 0b0100 0000 to decimal
+    - generic [ref=e444]:
+      - generic [ref=e445]:
+        - generic [ref=e446]: Your answer
+        - textbox "Your answer" [ref=e448]
+      - button "Check answer" [ref=e449] [cursor=pointer]
+      - button "Show the steps" [ref=e450] [cursor=pointer]
+      - button "New question" [ref=e451] [cursor=pointer]
+    - status [ref=e452]
+    - paragraph [ref=e453]: "Right in a row: 0"
+  - region [ref=e454]:
+    - generic [ref=e455]:
+      - 'heading "Sections: where each line goes" [level=2] [ref=e456]'
+      - paragraph [ref=e457]:
+        - text: Code lives in flash and variables live in RAM. The
+        - code [ref=e458]: .section
+        - text: lines in a
+        - code [ref=e459]: .s
+        - text: file decide which line goes where. Pick a file to see the section of every line and where it ends up.
+    - list [ref=e460]:
+      - listitem [ref=e461]:
+        - strong [ref=e462]:
+          - text: A line goes into the last
+          - code [ref=e463]: .section
+          - text: above it.
+        - paragraph [ref=e464]:
+          - text: The assembler keeps one current section. A
+          - code [ref=e465]: .section
+          - text: line switches it, and it stays switched until the next one. Before the first one, it is
+          - code [ref=e466]: .text
+          - text: .
+      - listitem [ref=e467]:
+        - strong [ref=e468]: Inside a section, file order is memory order.
+        - paragraph [ref=e469]: "The lines of one section are laid end to end, even with other sections in between. Which section comes first in the file doesn't matter: the linker script places each one."
+      - listitem [ref=e470]:
+        - strong [ref=e471]: Some lines make no bytes.
+        - paragraph [ref=e472]:
+          - code [ref=e473]: .req
+          - text: ","
+          - code [ref=e474]: .equ
+          - text: ","
+          - code [ref=e475]: .global
+          - text: ","
+          - code [ref=e476]: .syntax
+          - text: and
+          - code [ref=e477]: .thumb
+          - text: only tell the assembler something. They belong to no section and can sit anywhere above where they are used.
+    - generic [ref=e478]:
+      - generic [ref=e479]:
+        - group "File" [ref=e480]:
+          - button "Template" [pressed] [ref=e481] [cursor=pointer]
+          - button "Lesson 11 as written" [ref=e482] [cursor=pointer]
+          - button "Lesson 9" [ref=e483] [cursor=pointer]
+        - generic [ref=e484]:
+          - button "Copy the template" [ref=e485] [cursor=pointer]
+          - status
+      - generic [ref=e486]:
+        - group "The file, with the section of each line" [ref=e487]:
+          - generic [ref=e488]:
+            - generic [ref=e489]: "@ main.s: a layout every lesson can start from"
+            - generic [ref=e494]: "@ Header: what to build for. Makes no bytes."
+            - generic [ref=e497]:
+              - generic [ref=e498]: —
+              - generic [ref=e499]: .syntax unified
+            - generic [ref=e500]:
+              - generic [ref=e501]: —
+              - generic [ref=e502]: .cpu cortex-m4
+            - generic [ref=e503]:
+              - generic [ref=e504]: —
+              - generic [ref=e505]: .fpu softvfp
+            - generic [ref=e506]:
+              - generic [ref=e507]: —
+              - generic [ref=e508]: .thumb
+            - generic [ref=e511]: "@ Register names: no bytes, so they go anywhere above their first use."
+            - generic [ref=e514]:
+              - generic [ref=e515]: —
+              - generic [ref=e516]: pointer .req r1
+            - generic [ref=e517]:
+              - generic [ref=e518]: —
+              - generic [ref=e519]: total .req r2
+            - generic [ref=e522]: "@ Code, in flash"
+            - generic [ref=e525]:
+              - generic [ref=e526]: .text
+              - generic [ref=e527]: .section .text
+            - generic [ref=e528]:
+              - generic [ref=e529]: —
+              - generic [ref=e530]: .global __main @ the startup file calls __main
+            - generic [ref=e531]:
+              - generic [ref=e532]: —
+              - generic [ref=e533]: .thumb_func @ __main is Thumb code
+            - generic [ref=e534]:
+              - generic [ref=e535]: .text
+              - generic [ref=e536]: "__main:"
+            - generic [ref=e537]:
+              - generic [ref=e538]: .text
+              - generic [ref=e539]: ldr pointer, =table @ address of table, in flash
+            - generic [ref=e540]:
+              - generic [ref=e541]: .text
+              - generic [ref=e542]: ldr total, [pointer] @ total = 0x11 = 17
+            - generic [ref=e543]:
+              - generic [ref=e544]: .text
+              - generic [ref=e545]: ldr pointer, =extra @ address of extra, in RAM
+            - generic [ref=e546]:
+              - generic [ref=e547]: .text
+              - generic [ref=e548]: ldr r3, [pointer] @ r3 = 100
+            - generic [ref=e549]:
+              - generic [ref=e550]: .text
+              - generic [ref=e551]: add total, total, r3 @ total = 17 + 100 = 117
+            - generic [ref=e552]:
+              - generic [ref=e553]: .text
+              - generic [ref=e554]: ldr pointer, =result
+            - generic [ref=e555]:
+              - generic [ref=e556]: .text
+              - generic [ref=e557]: str total, [pointer] @ result = 117, fine in RAM
+            - generic [ref=e558]:
+              - generic [ref=e559]: .text
+              - generic [ref=e560]: "stop:"
+            - generic [ref=e561]:
+              - generic [ref=e562]: .text
+              - generic [ref=e563]: b stop @ wait here, pause to read registers
+            - generic [ref=e566]: "@ Constants, in flash: read only"
+            - generic [ref=e569]:
+              - generic [ref=e570]: .rodata
+              - generic [ref=e571]: .section .rodata
+            - generic [ref=e572]:
+              - generic [ref=e573]: .rodata
+              - generic [ref=e574]: .align 2 @ start on a 4-byte boundary
+            - generic [ref=e575]:
+              - generic [ref=e576]: .rodata
+              - generic [ref=e577]: "table: .word 0x11, 0x22, 0x33, 0x44"
+            - generic [ref=e580]: "@ Variables with a starting value, in RAM: copied from flash at reset"
+            - generic [ref=e583]:
+              - generic [ref=e584]: .data
+              - generic [ref=e585]: .section .data
+            - generic [ref=e586]:
+              - generic [ref=e587]: .data
+              - generic [ref=e588]: .align 2
+            - generic [ref=e589]:
+              - generic [ref=e590]: .data
+              - generic [ref=e591]: "extra: .word 100"
+            - generic [ref=e594]: "@ Variables that start at 0, in RAM: zeroed at reset"
+            - generic [ref=e597]:
+              - generic [ref=e598]: .bss
+              - generic [ref=e599]: .section .bss
+            - generic [ref=e600]:
+              - generic [ref=e601]: .bss
+              - generic [ref=e602]: .align 2
+            - generic [ref=e603]:
+              - generic [ref=e604]: .bss
+              - generic [ref=e605]: "result: .space 4"
+            - generic [ref=e608]:
+              - generic [ref=e609]: —
+              - generic [ref=e610]: .end
+        - group "Where each section ends up" [ref=e611]:
+          - generic [ref=e612]:
+            - generic [ref=e613]:
+              - generic [ref=e614]:
+                - generic [ref=e615]: Flash
+                - generic [ref=e616]: 0x0800 0000
+              - paragraph [ref=e617]: Keeps its bytes with the power off. Read only while the program runs.
+            - generic [ref=e618]:
+              - generic [ref=e619]:
+                - generic [ref=e620]: .isr_vector
+                - generic [ref=e621]: vector table
+              - generic "From the startup file" [ref=e623]: vectors
+            - generic [ref=e624]:
+              - generic [ref=e625]:
+                - generic [ref=e626]: .text
+                - generic [ref=e627]: code
+              - generic [ref=e628]:
+                - generic [ref=e629]: __main
+                - generic [ref=e630]: stop
+                - generic "From the startup file" [ref=e631]: Reset_Handler
+            - generic [ref=e632]:
+              - generic [ref=e633]:
+                - generic [ref=e634]: .rodata
+                - generic [ref=e635]: constants
+              - generic [ref=e636]: table
+            - generic [ref=e638]:
+              - generic [ref=e639]:
+                - generic [ref=e640]: .data
+                - generic [ref=e641]: starting values for RAM
+              - generic [ref=e642]: extra
+          - paragraph [ref=e644]:
+            - text: At reset, the startup file copies the starting values into RAM and fills
+            - code [ref=e645]: .bss
+            - text: with zeros, then calls
+            - code [ref=e646]: __main
+            - text: .
+          - generic [ref=e647]:
+            - generic [ref=e648]:
+              - generic [ref=e649]:
+                - generic [ref=e650]: RAM
+                - generic [ref=e651]: 0x2000 0000
+              - paragraph [ref=e652]: Read and write. Loses its bytes at power off.
+            - generic [ref=e653]:
+              - generic [ref=e654]:
+                - generic [ref=e655]: .data
+                - generic [ref=e656]: variables with a starting value
+              - generic [ref=e657]: extra
+            - generic [ref=e659]:
+              - generic [ref=e660]:
+                - generic [ref=e661]: .bss
+                - generic [ref=e662]: variables that start at 0
+              - generic [ref=e663]: result
+          - paragraph [ref=e665]:
+            - text: Bold names are code. Dotted ones come from the startup file, and dashed ones are the flash copy of
+            - code [ref=e666]: .data
+            - text: .
+      - paragraph [ref=e668]:
+        - text: Each block opens with its own
+        - code [ref=e669]: .section
+        - text: line, so you can move the blocks around and memory stays the same. Before it calls
+        - code [ref=e670]: __main
+        - text: ", the startup file copies the starting values of"
+        - code [ref=e671]: .data
+        - text: into RAM and fills
+        - code [ref=e672]: .bss
+        - text: with zeros. At
+        - code [ref=e673]: stop
+        - text: ", r2 and"
+        - code [ref=e674]: result
+        - text: both hold 117.
+    - generic [ref=e676]:
+      - heading "Before you build" [level=2] [ref=e677]
+      - list [ref=e678]:
+        - listitem [ref=e679]:
+          - text: Open every block of code or data with its own
+          - code [ref=e680]: .section
+          - text: line, so moving it in the file changes nothing.
+        - listitem [ref=e681]:
+          - text: Put
+          - code [ref=e682]: .global __main
+          - text: and
+          - code [ref=e683]: .thumb_func
+          - text: right above
+          - code [ref=e684]: "__main:"
+          - text: .
+        - listitem [ref=e685]:
+          - text: "Load with the size you stored, and step the pointer by it:"
+          - code [ref=e686]: .byte
+          - text: takes
+          - code [ref=e687]: ldrb
+          - text: or
+          - code [ref=e688]: ldrsb
+          - text: and +1,
+          - code [ref=e689]: .hword
+          - text: takes
+          - code [ref=e690]: ldrh
+          - text: or
+          - code [ref=e691]: ldrsh
+          - text: and +2,
+          - code [ref=e692]: .word
+          - text: takes
+          - code [ref=e693]: ldr
+          - text: and +4. The
+          - code [ref=e694]: s
+          - text: versions keep negative numbers negative.
+        - listitem [ref=e695]:
+          - text: End with
+          - code [ref=e696]: "stop: b stop"
+          - text: ", so the core waits there while you pause and read the registers."
+        - listitem [ref=e697]:
+          - text: CubeIDE runs
+          - code [ref=e698]: .s
+          - text: files through the C preprocessor, so
+          - code [ref=e699]: //
+          - text: comments work as well as
+          - code [ref=e700]: "@"
+          - text: .
