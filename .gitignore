@@ -30,3 +30,6 @@ Drivers/
 # Eclipse workspace
 .metadata/
 **/.settings/language.settings.xml
+
+# C/C++ Runner generates host-only settings inside each CubeIDE lesson.
+/stm32/arm-gnu-assembly-programming-from-ground-up/*/.vscode/

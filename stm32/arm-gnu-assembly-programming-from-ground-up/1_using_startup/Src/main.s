@@ -6,6 +6,7 @@
 .section .text
 .global __main
 
+.thumb_func
 __main:
 	mov r5, #45
 	mov r3, #43
