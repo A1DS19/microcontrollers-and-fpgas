@@ -1,0 +1,12 @@
+---
+import Layout from '@/components/Layout.astro'
+import Tools from '@/components/tools/Tools'
+import '@/styles/tools.css'
+---
+<Layout title="Tools">
+  <div class="intro">
+    <h1>Tools</h1>
+    <p>Convert between number bases, change individual bits and check your answers.</p>
+  </div>
+  <Tools client:load />
+</Layout>

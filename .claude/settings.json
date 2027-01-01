@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/open_roadmap.py\" --hook",
+            "timeout": 25
+          }
+        ]
+      }
+    ]
+  }
+}

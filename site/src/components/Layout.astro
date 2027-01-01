@@ -1,0 +1,28 @@
+---
+import Header from './Header'
+import '@fontsource-variable/dm-sans'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+import '../styles/global.css'
+const {title} = Astro.props
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="An ordered guide to STM32, FPGA and PCB courses with books and interactive study tools."/>
+  <link rel="icon" href="/mark.svg" />
+  <title>{title} · Benchbook</title>
+  <script is:inline>
+    try {document.documentElement.classList.toggle("dark",localStorage.getItem("benchbook.theme")==="dark")}catch{}
+  </script>
+</head>
+<body>
+  <a href="#content" class="sr-only focus:not-sr-only">Skip to content</a>
+  <Header client:load path={Astro.url.pathname}/>
+  <main class="wrap" id="content"><slot/></main>
+  <footer class="wrap flex flex-wrap justify-between gap-2">
+    <span>Benchbook</span><span>Microcontrollers &amp; FPGAs</span>
+  </footer>
+</body>
+</html>

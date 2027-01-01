@@ -1,0 +1,30 @@
+---
+import { sequence } from '@/lib/guide'
+
+// Keep bookmarked course and book fragments working after folding both pages into the roadmap.
+export function getStaticPaths() {
+  return ['courses', 'books'].map(shelf => ({ params: { shelf } }))
+}
+
+const links: Record<string, string> = {}
+for (const { id, reading, extras } of sequence) {
+  if (Astro.params.shelf === 'books') {
+    // A book may appear several times. Open its first pairing.
+    for (const [book] of reading) links[book] ??= '#book-' + id + '-' + book
+  } else {
+    for (const course of [id, ...extras]) links[course] = '#course-' + course
+  }
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Course roadmap · Benchbook</title>
+    <script define:vars={{links}}>
+      const id = location.hash.slice(1)
+      location.replace('/' + (Object.hasOwn(links, id) ? links[id] : ''))
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/" /></noscript>
+  </head>
+  <body><a href="/">Go to the course roadmap</a></body>
+</html>

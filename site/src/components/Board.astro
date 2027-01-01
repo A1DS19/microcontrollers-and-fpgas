@@ -1,0 +1,81 @@
+---
+const range = (n: number) => Array.from({length:n}, (_, i) => i)
+---
+<svg viewBox="0 0 600 282" class="board-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pcb" x2=".7" y2="1">
+      <stop stop-color="#178c73"/><stop offset=".54" stop-color="#087365"/><stop offset="1" stop-color="#03524c"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".65" y2="1">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#d3dedf"/><stop offset=".63" stop-color="#fcffff"/><stop offset="1" stop-color="#899eaa"/>
+    </linearGradient>
+    <linearGradient id="silicon" x2="1" y2="1">
+      <stop stop-color="#435655"/><stop offset="1" stop-color="#101d23"/>
+    </linearGradient>
+    <linearGradient id="cap" x2=".4" y2="1">
+      <stop stop-color="#72c5ff"/><stop offset=".67" stop-color="#2689ee"/><stop offset="1" stop-color="#1364cd"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ecff78"/><stop offset="1" stop-color="#b8ff24" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-50%" width="180%" height="230%"><feGaussianBlur stdDeviation="9"/></filter>
+    <g id="hole"><circle r="10" fill="#f8d88a"/><circle r="7" fill="#924f26"/><circle cy="1.5" r="6" fill="#213638"/></g>
+    <g id="smd"><rect width="14" height="7" rx="1" fill="#003b31"/><rect y="-2" width="14" height="7" rx="1" fill="url(#metal)"/><path fill="#263239" d="M3 -2h8v7H3z"/></g>
+    <g id="socket"><rect width="12" height="13" rx="1" fill="#354548" stroke="#536567" stroke-width=".6"/><path fill="#0b171a" d="M2 2h8v9H2z"/><path fill="#af8c51" d="M3 4h6v4H3z"/><path fill="#2b221e" d="M4 5h4v3H4z"/></g>
+    <g id="header">
+      <path d="M0 0H108L124 18V31H16L0 13Z" fill="#111d22"/>
+      <path d="M0 13H108L124 31H16Z" fill="#243335"/>
+      {range(9).map(i=><use href="#socket" x={12*i}/>)}
+    </g>
+  </defs>
+  <g transform="matrix(.98 .39 -.78 .55 219 13)">
+    <rect x="24" y="31" width="330" height="210" fill="#073d36" opacity=".3" rx="16" filter="url(#shadow)"/>
+    {range(9).map(i=><rect x={8-i} y={8-i} width="330" height="210" rx="14" fill={i===8?'url(#pcb)':'#06362e'} stroke={i===8?'#38a188':'#053f37'}/>)}
+    <rect x="5" y="5" width="320" height="200" rx="10" fill="none" stroke="#84d1ad" opacity=".65"/>
+    {[18,312].map(x=>[18,192].map(y=><use href="#hole" x={x} y={y}/>))}
+    <g fill="none" stroke="#72c89e" stroke-width="1.25" opacity=".55">
+      {range(11).map(i=><path d={`M${52+i*5} 26v${14+i*3}l${29-i*2} ${29-i*2}H150 M${154+i*5} 107v${27+i*2}l${22-i} ${22-i}v25 M${172+6*i} 16v${15+i*2}l-25 25v30 M${57+6*i} 190v-${14+i*2}l23 -23V90`}/>)}
+      {range(8).map(i=><path d={`M170 ${89+i*5}h${45-i*4}l22 22h61 M234 ${45+i*4}h${22+i*3}l13 -13V20`}/>)}
+    </g>
+    {[38,172].map(y=>range(21).map(i=><circle cx={45+i*12} cy={y} r="3" fill="#e8bf6f" stroke="#523f24" stroke-width="1.5"/>))}
+    {[0,90,180,270].map(r=><g transform={`rotate(${r} 157 104)`}>
+      {range(16).map(i=><rect x={124+i*4.2} y="55" width="2.9" height="19" rx=".7" fill="url(#metal)" stroke="#435255" stroke-width=".4"/>)}
+    </g>)}
+    <rect x="119" y="66" width="78" height="78" rx="4" fill="#0d1718"/>
+    <rect x="114" y="61" width="78" height="78" rx="4" fill="url(#silicon)" stroke="#6f8080"/>
+    <circle cx="122" cy="69" r="3" fill="#152528"/>
+    <g font-family="monospace" fill="#d2e1de" text-anchor="middle">
+      <text x="153" y="100" font-size="15" font-weight="bold">STM32</text>
+      <text x="153" y="115" opacity=".8" font-size="10" letter-spacing="1.5">L476RG</text>
+      <text x="75" y="163" font-weight="bold" font-size="11">NUCLEO</text>
+      <text x="274" y="136" font-size="10">B1</text>
+      <text x="229" y="153" font-size="10">LD2</text>
+    </g>
+    {range(5).map(i=><><use href="#smd" x="58" y={48+i*10}/><use href="#smd" x="301" y={60+i*13}/><use href="#smd" x="210" y={68+i*10}/></>)}
+    {range(4).map(i=><><use href="#smd" x={118+i*19} y="159"/><use href="#smd" x={201+i*19} y="48"/></>)}
+    <g transform="translate(72 110)">
+      <rect width="28" height="36" rx="3" fill="#061919"/><rect x="-3" y="-3" width="28" height="36" rx="3" fill="url(#silicon)"/>
+      {range(6).map(i=><path d={`M-10 ${i*5}h8m26 0h8`} stroke="url(#metal)" stroke-width="3"/>)}
+    </g>
+    <rect x="72" y="64" width="18" height="35" rx="8" fill="url(#metal)" stroke="#527577" stroke-width="3"/>
+    <g transform="translate(-14 78)">
+      <path d="M0 0h47l11 13v53H10L0 55Z" fill="#697e83"/>
+      <path d="M0 0h48v54H0Z" fill="url(#metal)" stroke="#4b6865"/>
+      <path d="M0 1l11 12v52L0 54Z" stroke="white" stroke-width="2" fill="#1a272c"/>
+      <path d="M6 14v38" stroke="#aec6cc" stroke-width="3"/>
+      <path d="M22 9h9v10h-9zm0 24h9v10h-9z" fill="#4f666e"/>
+    </g>
+    <g transform="translate(258 91)">
+      <rect width="59" height="59" x="-25" y="-21" rx="6" fill="#18292e"/>
+      <rect width="59" height="59" x="-32" y="-30" rx="6" fill="url(#metal)" stroke="#52686c" stroke-width="2"/>
+      {[-24,19].map(x=>[-22,21].map(y=><circle cx={x} cy={y} r="3.7" fill="#2d4347"/>))}
+      {range(14).map(i=><circle cx={-2-i} cy={-1-i} r="21" fill="#12449b"/>)}
+      <circle cx="-16" cy="-15" r="21" fill="url(#cap)" stroke="#82c6ff" stroke-width="1.7"/>
+      <circle cx="-16" cy="-15" r="16" fill="none" stroke="#1752bd" opacity=".3"/>
+    </g>
+    <g transform="translate(233 130)">
+      <rect x="-13" y="-8" width="26" height="16" fill="url(#metal)" rx="2"/>
+      <rect x="-9" y="-10" width="16" height="16" rx="2" fill="#8efa35"/>
+      <circle r="31" fill="url(#glow)"/><rect x="-6" y="-7" width="10" height="10" fill="#fcffbc"/>
+    </g>
+    {[0,172].map(y=>[24,153].map(x=><use href="#header" x={x} y={y}/>))}
+  </g>
+</svg>

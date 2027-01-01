@@ -1,27 +1,53 @@
-# microcontrollers-and-fpgas
+# Microcontrollers and FPGAs
 
-Hardware learning workspace, driven from the CLI. **Final goal: low-latency FPGA networking
-and design verification** — an HFT-style market-data feed handler built in hardware and
-verified with cocotb, as the portfolio for remote FPGA / verification roles from Costa Rica.
+[Benchbook](http://127.0.0.1:4321/) shows one ordered course sequence.
+Open the next course, check the skill needed to continue, and mark it complete.
+Each course includes suggested reading and optional resources. Search for a book or author to
+find the matching courses. Tools covers number bases, bitwise operations and conversion practice.
 
-The path starts on STM32: an ARM assembly course, then three driver courses, then FPGA.
-Three embedded C courses and a C++ book run alongside the STM32 courses in `c-c++/`. Register-level Cortex-M firmware is the CPU side of every FPGA SoC (AXI is the same AMBA family
-as AHB/APB; Zynq and soft CPUs boot through the same startup file + linker script).
+## Run the site
 
-## Layout
+Use Node.js 22.23.4 or newer and npm. From the repository root run
 
-| Directory | What | Status |
-|---|---|---|
-| [`stm32/`](stm32/) | Bare-metal STM32 course projects, register-level, no HAL | **Current focus** — ARM GNU Assembly course, then driver courses |
-| [`c-c++/`](c-c++/) | Embedded C and C++: language, design patterns, host unit testing, then modern C++ from a book; one directory per course or book | Alongside the STM32 courses — not started |
-| [`fpga/`](fpga/) | Verilog/SystemVerilog courses and the feed-handler project, one directory per course or phase | **Main path** — not started, follows the STM32 courses |
-| [`docs/course-progression.md`](docs/course-progression.md) | The whole learning path: STM32 courses + FPGA main path + good-to-know track + completion log | Living document |
-| `agents/` | Workspace vocabulary, decisions, roadmap, session handoff | |
+```sh
+cd site
+npm ci
+npm run dev -- --host 127.0.0.1 --port 4321
+```
 
-Each project directory is self-contained with its own build; the root has no build plumbing.
+Open [http://127.0.0.1:4321/](http://127.0.0.1:4321/). Use Ctrl+K or Command+K to search.
+Progress and theme stay in this browser's local storage. Use the same host and port to
+keep them. Clearing site data removes them.
 
-## Where to start
+## Session startup
 
-- Current course and the full path: [docs/course-progression.md](docs/course-progression.md)
-- Embedded C and C++ courses, layout and build: [c-c++/README.md](c-c++/README.md)
-- FPGA plan, toolchain, board and resources: [fpga/README.md](fpga/README.md)
+Codex uses `AGENTS.md`. Claude Code and Gemini CLI import it through their own instruction
+files. On a fresh local session their project hooks call `scripts/open_roadmap.py`.
+Review the hooks when prompted. In Codex, use `/hooks` to trust the project hook.
+
+With Python 3 and the site dependencies installed, the launcher checks port 4321, starts
+Astro when necessary and opens the system browser on Linux or macOS. It skips headless Linux,
+CI, resume and compaction. Set `BENCHBOOK_NO_OPEN=1` to opt out. Run
+`python3 scripts/open_roadmap.py` to open it manually.
+
+## Maintain the site
+
+Edit [course order and readiness checks](site/src/lib/guide.ts) and
+[course and book links](site/src/lib/library.ts). Keep course IDs stable for saved progress.
+Add reading notes and optional resources to each course in the sequence.
+Astro generates a static site in `site/dist/`. Tailwind handles styling and React islands
+use shadcn/ui for search and checklists.
+
+Test the launchers from the repository root with `python3 -B -m unittest discover -s scripts`.
+Run these commands from `site/` to check types, install the test browser once, then build
+and test the production pages.
+
+```sh
+npm run check
+npx playwright install chromium
+npm test
+```
+
+Keep each hardware project self-contained with its own build and test instructions.
+The assembly course uses CubeIDE. Keep command-line checks in temporary copies so they
+cannot overwrite IDE build outputs.

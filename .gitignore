@@ -33,3 +33,10 @@ Drivers/
 
 # C/C++ Runner generates host-only settings inside each CubeIDE lesson.
 /stm32/arm-gnu-assembly-programming-from-ground-up/*/.vscode/
+
+# Astro learning site
+/site/node_modules/
+/site/.astro/
+/site/dist/
+/site/test-results/
+/site/playwright-report/

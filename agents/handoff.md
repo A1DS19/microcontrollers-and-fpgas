@@ -1,28 +1,33 @@
 # Where we left off
-_2026-11-05 (ARM GNU Assembly course started)_
+_2027-01-01 (Benchbook course roadmap and study tools)_
 
 ## This session
-- The user chose ARM GNU Assembly Programming From Ground Up (EmbeddedExpertIO) as the first
-  course: https://study.embeddedexpert.io/p/arm-gnu-assembly-programming-from-ground-up
-- The user chose a clean slate: `stm32/` was deleted and the docs were rewritten around this
-  course. The two finished courses aren't retaken and were removed from the docs.
-- The user reports the instructor uses the STM32F411RETx, the chip on the NUCLEO-F411RE.
-- The user started the course in CubeIDE: `1_using_startup` and `1_not_using_startup` are in the
-  course folder, target the L476, and have been built.
-- An interactive decimal, binary and hex page was published, private to the user:
-  https://claude.ai/artifact/3KywKRgatCkwhvbFjX8PGh
+- Reorganized [Benchbook](http://127.0.0.1:4321/) into one sequence of 13 courses.
+  Each step explains what to learn, how to check readiness and how the next course builds on it.
+  The owner removed the project roadmap and skill map.
+- Paired 14 books with the relevant courses, with specific reading guidance. Kept 26 optional
+  resources folded under their courses. Search by book or author finds matching steps.
+  Old Courses and Books bookmarks redirect to the roadmap.
+- Removed the Assembly Sections viewer. Tools retains number conversion, bitwise operations
+  and conversion practice. The original STM32 lessons are intact.
+- Added shared AGENTS.md instructions and startup hooks for Codex, Claude Code and Gemini CLI.
 
 ## State
-- The reset and the first lesson projects are merged to `main` and pushed. New work goes on a
-  fresh feature branch.
-- The reset deleted 154 tracked files, on purpose. Don't restore them unless asked. Commit
-  `a713127` keeps them, including the reference PDFs: `git show a713127:stm32/docs/<file>`.
-- The NUCLEO-F411RE listing the user found is the right board. Whether it's been ordered is unknown.
-- Root `.vscode/` has no `tasks.json` or `launch.json` now; debugging happens in CubeIDE. Each lesson
-  has an auto-generated `.vscode/` from the C/C++ Runner extension, set up for host gdb, so it can't
-  debug the board.
-- `STM32Cube_FW_F4_V1.28.3` and its two zips (about 970 MB) are in `~/STM32Cube/Repository/`.
+- Work is uncommitted on `docs/project-based-learning`. Preserve local changes. The site,
+  launcher and hook files are untracked, as are unrelated browser artifacts and three STM32 PDFs.
+  The assembly lessons through lesson 21 were previously committed in `d2dde9d`.
+- Astro diagnostics and build passed, along with 8 browser tests and 4 launcher tests.
+  Checked desktop and phone layouts. Fresh client sessions may require hook trust.
+- Edit `site/src/lib/guide.ts` for order and pairings and `site/src/lib/library.ts` for links.
+  Progress uses course IDs in browser-local storage at the same host and port.
+- Prioritize Udemy access. Personal Plan availability can change. EmbeddedExpertIO is a
+  public reference only. NUCLEO-L476RG is on hand. NUCLEO-F411RE is planned for later.
 
 ## Next session
-1. Continue the course from wherever the user is. Sections 1–8 can stay on the L476.
-2. Move to the NUCLEO-F411RE by section 9. The L476's UART and ADC differ from the F4's.
+1. Open the roadmap once per AGENTS.md. Avoid opening a second tab if the hook ran.
+2. Resume at the first unchecked course. For ARM GNU Assembly, lesson 21 is the last
+   confirmed local exercise (GPIO blink). Check the learner’s actual Udemy position before
+   assuming which lecture is next.
+3. For GPIO, predict the effect of BIC and ORR, then compare the corresponding C register
+   writes in Gbati’s Bare-Metal Embedded C Programming. Check L476 clock and reset assumptions
+   against the instructor’s F411 examples. Keep explanations simple.
